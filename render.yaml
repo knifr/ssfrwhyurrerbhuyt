@@ -1,0 +1,29 @@
+services:
+  - type: worker          # Background Worker (платный, зато не засыпает)
+    name: yoshkar-news-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: API_ID
+        sync: false
+      - key: API_HASH
+        sync: false
+      - key: SESSION_STRING
+        sync: false
+      - key: TARGET
+        sync: false
+      - key: SOURCES
+        sync: false
+      - key: FOOTER
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
+      - key: REWRITE
+        value: "1"
+      - key: KEYWORDS
+        value: йошкар,марий,марийск,медведево,оршанк
